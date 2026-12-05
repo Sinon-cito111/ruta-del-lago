@@ -30,30 +30,59 @@
     }
 
     header {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: var(--ink);
-      color: #fff;
+      gap: 16px;
+      padding: 14px 24px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 0 var(--line), 0 6px 18px rgba(15, 42, 58, .06);
       z-index: 1000;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    header::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--glacier) 0%, #8fd8ee 55%, var(--sun) 100%);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--glacier), #8fd8ee);
-      display: grid; place-items: center; font-size: 20px;
+      flex: none;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(145deg, var(--ink), #1d4a63);
+      display: grid; place-items: center;
+      box-shadow: inset 0 -3px 0 rgba(47, 164, 199, .55);
     }
-    .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.1; }
-    .brand p { font-size: .75rem; opacity: .75; }
+    .brand-logo svg { width: 26px; height: 26px; }
+    .brand-text { min-width: 0; }
+    .brand h1 {
+      font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15;
+    }
+    .brand h1 span { color: var(--glacier-dark); }
+    .brand p {
+      display: flex; align-items: center; gap: 5px;
+      font-size: .78rem; color: var(--muted); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand p svg { flex: none; width: 13px; height: 13px; color: var(--sun); }
 
-    .lang { display: flex; background: rgba(255,255,255,.12); border-radius: 999px; padding: 3px; }
-    .lang button {
-      border: 0; background: transparent; color: #fff; font: inherit; font-size: .8rem;
-      font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    .lang {
+      flex: none;
+      display: flex; align-items: center; gap: 2px;
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: 999px; padding: 3px;
     }
-    .lang button.active { background: #fff; color: var(--ink); }
+    .lang svg { width: 16px; height: 16px; color: var(--muted); margin: 0 4px 0 8px; }
+    .lang button {
+      border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .78rem;
+      font-weight: 700; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .lang button:hover { color: var(--ink); }
+    .lang button.active { background: var(--ink); color: #fff; }
 
     main { flex: 1; display: flex; min-height: 0; }
     #map { flex: 1; min-height: 0; }
@@ -108,7 +137,6 @@
       line-height: 1.4;
     }
 
-    /* Marcadores personalizados */
     .pin {
       width: 34px; height: 34px; border-radius: 50% 50% 50% 0;
       background: var(--ink); transform: rotate(-45deg);
@@ -127,18 +155,21 @@
     .popup p { font-size: .8rem; color: var(--muted); margin: 0 0 6px !important; }
     .popup .tip { font-size: .78rem; background: #fff6e6; border-radius: 8px; padding: 6px 8px; color: #7a5410; }
 
-    /* Móvil: mapa arriba, lista abajo */
     @media (max-width: 760px) {
       html, body { height: auto; }
       main { flex-direction: column; }
       #map { flex: none; height: 55vh; }
       aside { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
       ol.stops { overflow: visible; }
-      header { position: sticky; top: 0; }
-      .brand p { display: none; }
+      header { position: sticky; top: 0; padding: 12px 14px; gap: 10px; }
+      .brand-logo { width: 38px; height: 38px; border-radius: 10px; }
+      .brand-logo svg { width: 22px; height: 22px; }
+      .brand h1 { font-size: 1rem; }
+      .brand p { font-size: .7rem; }
+      .lang svg { display: none; }
+      .lang button { padding: 6px 10px; }
     }
 
-    /* Guía imprimible / PDF para uso sin conexión */
     #print-guide { display: none; }
     @media print {
       header, main { display: none !important; }
@@ -154,13 +185,23 @@
 <body>
   <header>
     <div class="brand">
-      <div class="brand-logo" aria-hidden="true">🚲</div>
-      <div>
-        <h1 data-i18n="title">Ruta del Lago</h1>
-        <p data-i18n="subtitle">Guía autoguiada en bicicleta · El Calafate</p>
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="5.5" cy="16.5" r="3.5"/>
+          <circle cx="18.5" cy="16.5" r="3.5"/>
+          <path d="M5.5 16.5 9 9h6l3.5 7.5M9 9l3 7.5h-6.5M15 9l-1.5-3H11" stroke="#8fd8ee"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 data-i18n-html="titleHtml">Ruta del <span>Lago</span></h1>
+        <p>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span data-i18n="subtitle">Guía autoguiada en bicicleta · El Calafate</span>
+        </p>
       </div>
     </div>
     <div class="lang" role="group" aria-label="Idioma / Language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
       <button type="button" data-lang="es" class="active">ES</button>
       <button type="button" data-lang="en">EN</button>
     </div>
@@ -197,10 +238,10 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // ---------- Textos de la interfaz (ES / EN) ----------
     const UI = {
       es: {
         title: "Ruta del Lago",
+        titleHtml: "Ruta del <span>Lago</span>",
         subtitle: "Guía autoguiada en bicicleta · El Calafate",
         routeName: "Circuito Costanera y Laguna Nimez",
         routeDesc: "Un paseo tranquilo junto al Lago Argentino, ideal para la primera salida. Terreno plano, apto para toda la familia.",
@@ -219,6 +260,7 @@
       },
       en: {
         title: "Lake Route",
+        titleHtml: "Lake <span>Route</span>",
         subtitle: "Self-guided bike tour · El Calafate",
         routeName: "Lakeshore & Nimez Lagoon Loop",
         routeDesc: "An easy ride along Lake Argentino, perfect for your first outing. Flat terrain, great for families.",
@@ -237,7 +279,6 @@
       }
     };
 
-    // ---------- Paradas del recorrido (coordenadas aproximadas) ----------
     const STOPS = [
       {
         coords: [-50.3381, -72.2654],
@@ -266,7 +307,6 @@
       }
     ];
 
-    // ---------- Mapa ----------
     const map = L.map("map", { zoomControl: true });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -294,7 +334,6 @@
       return m;
     });
 
-    // Distancias acumuladas
     const cumulative = [0];
     for (let i = 1; i < STOPS.length; i++) {
       cumulative.push(cumulative[i - 1] + map.distance(STOPS[i - 1].coords, STOPS[i].coords));
@@ -335,7 +374,7 @@
 
     function renderStats() {
       document.getElementById("stat-km").textContent = fmtDist(totalMeters);
-      const minutes = Math.round((totalMeters / 1000) / 12 * 60) + 30; // ~12 km/h + paradas
+      const minutes = Math.round((totalMeters / 1000) / 12 * 60) + 30;
       document.getElementById("stat-time").textContent = `${minutes} ${UI[lang].minutes}`;
     }
 
@@ -356,6 +395,9 @@
         const v = UI[next][el.dataset.i18n];
         if (typeof v === "string") el.textContent = v;
       });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = UI[next][el.dataset.i18nHtml];
+      });
       document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === next));
       document.getElementById("geo-status").textContent = "";
       renderStats();
@@ -369,7 +411,6 @@
     document.getElementById("btn-fit").addEventListener("click", () => map.flyToBounds(routeLine.getBounds(), { padding: [30, 30], duration: .6 }));
     document.getElementById("btn-print").addEventListener("click", () => { renderPrintGuide(); window.print(); });
 
-    // ---------- Geolocalización ----------
     document.getElementById("btn-locate").addEventListener("click", () => {
       const status = document.getElementById("geo-status");
       if (!("geolocation" in navigator)) { status.textContent = UI[lang].geoUnsupported; return; }
